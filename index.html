@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    *{
+      padding:0;
+      margin: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+    html body{
+      height: 100%;
+    }
+    #container{
+      height:880px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: rgb(28, 28, 28);
+    }
+    h1{
+      margin-bottom: 24px;
+      color: white;
+    }
+    #number{
+      border:none;
+      padding:15px;
+      background-color: dimgray;
+      margin-bottom: 1.5em;
+      width: 30%;
+      font-size: 1.5rem;
+      color: white;
+    }
+    #convert-btn{
+      border:none;
+      padding:15px;
+      cursor:pointer;
+      margin-bottom: 1.5em;
+      width: 30%;
+      font-size: 1.5rem;
+      background-color: orange;
+    }
+    #output{
+      background-color: dodgerblue;
+      color: white;
+      padding:1.2rem;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <h1>ROMAN NUMERAL CONVERTER</h1>
+    <input type="number" min="1" id="number" autocomplete="off">
+    <button id="convert-btn">
+      Convert
+    </button>
+    <div id="output"></div>
+  </div>
+
+  <script>
+  let input = document.getElementById("number");
+  let button = document.getElementById("convert-btn");
+  let result = document.getElementById("output");
+
+  let roman = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
+  let numbers = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
+
+  function convert() {
+    let num = input.value;
+    result.innerText = "";
+
+    if (num === "") {
+      result.innerText = "Сан енгіз!";
+      return;
+    }
+
+    if (num < 1) {
+      result.innerText = "1-ден үлкен сан енгіз";
+      return;
+    }
+
+    if (num > 3999) {
+      result.innerText = "3999-дан кіші сан енгіз";
+      return;
+    }
+
+    num = Number(num);
+
+    for (let i = 0; i < numbers.length; i++) {
+      while (num >= numbers[i]) {
+        num = num - numbers[i];
+        result.innerText = result.innerText + roman[i];
+      }
+    }
+  }
+
+  button.addEventListener("click", convert);
+
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") {
+      convert();
+    }
+  });
+</script>
+
+</body>
+</html>
